@@ -1,0 +1,19 @@
+CREATE DATABASE IF NOT EXISTS lab6;
+USE lab6;
+
+CREATE TABLE IF NOT EXISTS articles (
+  id INT AUTO_INCREMENT PRIMARY KEY,
+  title VARCHAR(255) NOT NULL,
+  price DECIMAL(10, 2) NOT NULL
+);
+
+DROP USER IF EXISTS 'repl'@'%';
+CREATE USER 'repl'@'%' IDENTIFIED WITH mysql_native_password BY 'replPassword';
+GRANT REPLICATION SLAVE, REPLICATION CLIENT ON *.* TO 'repl'@'%';
+
+DROP USER IF EXISTS 'app_user'@'%';
+CREATE USER 'app_user'@'%' IDENTIFIED WITH mysql_native_password BY 'appPass123';
+GRANT ALL PRIVILEGES ON lab6.* TO 'app_user'@'%';
+GRANT REPLICATION CLIENT ON *.* TO 'app_user'@'%';
+
+FLUSH PRIVILEGES;
